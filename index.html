@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="ocean">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartFleet — Smart Vehicle Management System</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS, 4-PALETTE BACKDROPS & LIGHT/DARK THEMES
+       ========================================================================= */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --text-inverse: #ffffff;
+
+      --brand-primary: #0284c7;
+      --brand-accent: #0ea5e9;
+      --brand-accent-hover: #0369a1;
+      --brand-grad: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+
+      --success: #059669;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --warning: #d97706;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --danger: #dc2626;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-bg-strong: rgba(255, 255, 255, 0.92);
+      --glass-subtle: rgba(248, 250, 252, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.30);
+      --border-strong: rgba(148, 163, 184, 0.52);
+      --input-bg: rgba(255, 255, 255, 0.88);
+      --grid-dot: rgba(15, 23, 42, 0.08);
+
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.16);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      /* Palette 1: Ocean Glass (Default) */
+      --mesh-base: linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 45%, #cffafe 80%, #dbeafe 100%);
+      --orb-1: rgba(13, 148, 136, 0.34);
+      --orb-2: rgba(2, 132, 199, 0.30);
+      --orb-3: rgba(45, 212, 191, 0.28);
+    }
+
+    [data-theme="dark"] {
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-inverse: #ffffff;
+
+      --brand-primary: #38bdf8;
+      --brand-accent: #0ea5e9;
+      --brand-accent-hover: #0284c7;
+      --brand-grad: linear-gradient(135deg, #0ea5e9 0%, #14b8a6 100%);
+
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.20);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.20);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.22);
+
+      --glass-bg: rgba(15, 23, 42, 0.74);
+      --glass-bg-strong: rgba(15, 23, 42, 0.90);
+      --glass-subtle: rgba(30, 41, 59, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --border-subtle: rgba(148, 163, 184, 0.20);
+      --border-strong: rgba(148, 163, 184, 0.36);
+      --input-bg: rgba(15, 23, 42, 0.78);
+      --grid-dot: rgba(255, 255, 255, 0.06);
+
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.56);
+
+      /* Palette 1: Ocean Glass (Dark) */
+      --mesh-base: linear-gradient(135deg, #042f2e 0%, #082f49 48%, #0f172a 100%);
+      --orb-1: rgba(20, 184, 166, 0.34);
+      --orb-2: rgba(56, 189, 248, 0.28);
+      --orb-3: rgba(14, 165, 233, 0.26);
+    }
+
+    /* Palette 2: Emerald Mist */
+    [data-palette="emerald"] {
+      --mesh-base: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 42%, #e0f2fe 80%, #f1f5f9 100%);
+      --orb-1: rgba(16, 185, 129, 0.34);
+      --orb-2: rgba(15, 118, 110, 0.26);
+      --orb-3: rgba(56, 189, 248, 0.26);
+    }
+    [data-theme="dark"][data-palette="emerald"] {
+      --mesh-base: linear-gradient(135deg, #022c22 0%, #064e3b 42%, #0f172a 100%);
+      --orb-1: rgba(16, 185, 129, 0.32);
+      --orb-2: rgba(20, 184, 166, 0.28);
+      --orb-3: rgba(52, 211, 153, 0.24);
+    }
+
+    /* Palette 3: Royal Aurora */
+    [data-palette="aurora"] {
+      --mesh-base: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 38%, #ecfeff 72%, #ede9fe 100%);
+      --orb-1: rgba(79, 70, 229, 0.34);
+      --orb-2: rgba(14, 165, 233, 0.30);
+      --orb-3: rgba(139, 92, 246, 0.28);
+    }
+    [data-theme="dark"][data-palette="aurora"] {
+      --mesh-base: linear-gradient(135deg, #090d24 0%, #0f172a 42%, #0c2240 75%, #1e1340 100%);
+      --orb-1: rgba(59, 130, 246, 0.36);
+      --orb-2: rgba(6, 182, 212, 0.28);
+      --orb-3: rgba(139, 92, 246, 0.34);
+    }
+
+    /* Palette 4: Sunset Indigo */
+    [data-palette="sunset"] {
+      --mesh-base: linear-gradient(135deg, #fce7f3 0%, #ffedd5 45%, #ede9fe 85%, #e0e7ff 100%);
+      --orb-1: rgba(244, 63, 94, 0.28);
+      --orb-2: rgba(245, 158, 11, 0.26);
+      --orb-3: rgba(124, 58, 237, 0.28);
+    }
+    [data-theme="dark"][data-palette="sunset"] {
+      --mesh-base: linear-gradient(135deg, #2e1065 0%, #3b0764 38%, #1e1b4b 72%, #431407 100%);
+      --orb-1: rgba(244, 63, 94, 0.32);
+      --orb-2: rgba(251, 146, 60, 0.26);
+      --orb-3: rgba(168, 85, 247, 0.34);
+    }
+
+    /* =========================================================================
+       2. RESET & ANIMATED AMBIENT BACKGROUND
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--mesh-base);
+      transition: background 0.45s ease;
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+      background-size: 26px 26px;
+    }
+
+    .aura-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(78px);
+      opacity: 0.92;
+      will-change: transform;
+      transition: background 0.45s ease;
+    }
+    .orb-1 {
+      width: 520px; height: 520px;
+      top: -140px; left: -110px;
+      background: var(--orb-1);
+      animation: floatOrb1 16s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 480px; height: 480px;
+      bottom: -150px; right: -100px;
+      background: var(--orb-2);
+      animation: floatOrb2 19s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 360px; height: 360px;
+      top: 44%; left: 50%;
+      background: var(--orb-3);
+      animation: floatOrb3 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(90px, 65px) scale(1.12); }
+    }
+    @keyframes floatOrb2 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-85px, -60px) scale(1.10); }
+    }
+    @keyframes floatOrb3 {
+      0%   { transform: translate(-50%, -50%) scale(0.95); }
+      100% { transform: translate(-34%, -62%) scale(1.12); }
+    }
+
+    .hidden { display: none !important; }
+    .mono { font-family: var(--font-mono); }
+
+    /* =========================================================================
+       3. SHARED UI CONTROLS, GLASS CARDS & BADGES
+       ========================================================================= */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-head {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-head h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .card-pad { padding: 22px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--brand-grad);
+      color: var(--text-inverse);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-secondary {
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--glass-subtle); }
+    .btn-success { background: var(--success); color: #ffffff; }
+    .btn-danger  { background: var(--danger); color: #ffffff; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--glass-subtle);
+      color: var(--text-primary);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 7px; }
+    .btn-full { width: 100%; }
+
+    .palette-select, .theme-btn {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .req { color: var(--danger); }
+
+    .input, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    }
+    .input:disabled { opacity: 0.72; cursor: not-allowed; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .badge-primary { background: rgba(14, 165, 233, 0.14); color: var(--brand-primary); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-danger  { background: var(--danger-bg); color: var(--danger); }
+    .badge-neutral { background: var(--glass-subtle); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
+
+    .alert-box {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .alert-error   { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(220, 38, 38, 0.28); }
+    .alert-success { background: var(--success-bg); color: var(--success); border: 1px solid rgba(5, 150, 105, 0.28); }
+    .alert-warning { background: var(--warning-bg); color: var(--warning); border: 1px solid rgba(217, 119, 6, 0.28); }
+
+    /* =========================================================================
+       4. REFRESHED FRONT PAGE (LOGIN & REGISTRATION GATE - #auth-gate)
+       ========================================================================= */
+    .auth-gate {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      gap: 14px;
+    }
+
+    .auth-utility-bar {
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .iot-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseGreen 2s infinite;
+    }
+    @keyframes pulseGreen {
+      0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70%  { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .auth-controls { display: flex; align-items: center; gap: 6px; }
+
+    .auth-card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .auth-accent-bar {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #0284c7, #0d9488, #38bdf8);
+    }
+
+    .auth-hero {
+      padding: 22px 24px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .auth-emblem {
+      width: 54px; height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: var(--brand-grad);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.34);
+    }
+
+    .auth-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .auth-subtitle {
+      margin: 4px 0 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .auth-vehicle-pills {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .v-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 5px;
+      margin: 16px 22px 0;
+      background: var(--glass-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      gap: 5px;
+    }
+    .auth-tab-btn {
+      padding: 9px 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .auth-tab-btn.active {
+      background: var(--glass-bg-strong);
+      color: var(--brand-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auth-body { padding: 18px 22px 22px; }
+    .form-stack { display: flex; flex-direction: column; gap: 14px; }
+
+    .password-wrap { position: relative; }
+    .password-wrap .input { padding-right: 42px; }
+    .eye-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .eye-btn:hover { color: var(--text-primary); }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .demo-hint {
+      margin-top: 4px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: var(--glass-subtle);
+      border: 1px dashed var(--border-strong);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .demo-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .demo-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .demo-chip:hover { border-color: var(--brand-accent); color: var(--brand-primary); }
+
+    .auth-footer-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* =========================================================================
+       5. MAIN 4-PAGE PORTAL SHELL & TOP NAVIGATION
+       ========================================================================= */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      background: var(--brand-grad);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { margin: 0; font-size: 11.5px; color: var(--text-muted); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .nav-tab:hover { background: var(--glass-subtle); color: var(--text-primary); }
+    .nav-tab.active {
+      background: var(--brand-grad);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+    .nav-count {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.12);
+      color: inherit;
+    }
+    .nav-tab.active .nav-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .main-content {
+      flex: 1;
+      max-width: 1340px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .page-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .page-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--text-muted); }
+
+    .app-footer {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--glass-border);
+      padding: 14px 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       6. GRID LAYOUTS, KPI CARDS, VEHICLE TYPE PILLS & TABLES
+       ========================================================================= */
+    .add-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+
+    .kpi-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-value { font-size: 26px; font-weight: 800; margin: 6px 0 2px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .type-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 5px;
+    }
+    .type-pill-btn {
+      padding: 10px 8px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.18s ease;
+    }
+    .type-pill-btn span.sub { font-size: 11px; font-weight: 500; opacity: 0.78; }
+    .type-pill-btn.active {
+      background: var(--brand-grad);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    .mode-toggle {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--glass-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .mode-btn {
+      padding: 7px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mode-btn.active { background: var(--brand-grad); color: #ffffff; }
+
+    .sticky-scorecard { position: sticky; top: 116px; }
+    .score-banner {
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(13, 148, 136, 0.08));
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .avatar-box {
+      width: 48px; height: 48px;
+      border-radius: 13px;
+      background: var(--brand-grad);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border-subtle);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #0ea5e9);
+      transition: width 0.25s ease;
+    }
+    .bar-fill.ev { background: linear-gradient(90deg, #059669, #34d399); }
+    .bar-fill.warn { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .bar-fill.danger { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+    .toolbar-filters .input { min-width: 210px; flex: 1.5; }
+    .toolbar-filters .select { min-width: 130px; flex: 1; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: var(--glass-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
+    tbody tr:hover { background: var(--glass-subtle); }
+
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 16px;
+      padding: 20px;
+    }
+    .vehicle-card {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .empty-state { padding: 54px 20px; text-align: center; }
+    .empty-icon {
+      width: 56px; height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--brand-primary);
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chart-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      padding: 14px;
+    }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .winner-banner {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      max-width: 740px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-sm { max-width: 430px; }
+
+    .diag-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--success-bg);
+      border: 1px solid rgba(5, 150, 105, 0.30);
+      font-size: 12.5px;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 11px 16px;
+      border-radius: 11px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      pointer-events: auto;
+      animation: slideIn 0.22s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    #print-report { display: none; }
+
+    /* =========================================================================
+       7. RESPONSIVE & PRINT STYLES
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .add-layout { grid-template-columns: 1fr; }
+      .sticky-scorecard { position: static; }
+      .grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .compare-grid { grid-template-columns: 1fr; }
+      .grid-4, .grid-5 { grid-template-columns: 1fr; }
+      .type-selector { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      #ambient-bg, #auth-gate, .app-shell, .modal-overlay, .toast-stack { display: none !important; }
+      #print-report {
+        display: block !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 24px;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      #print-report table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+      #print-report th, #print-report td {
+        border: 1px solid #000000;
+        padding: 8px 10px;
+        color: #000000;
+        background: #ffffff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. ANIMATED AMBIENT BACKGROUND ==================== -->
+  <div id="ambient-bg" aria-hidden="true">
+    <div class="aura-orb orb-1"></div>
+    <div class="aura-orb orb-2"></div>
+    <div class="aura-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- ==================== 2. REFRESHED FRONT PAGE (LOGIN & REGISTRATION GATE) ==================== -->
+  <section id="auth-gate" class="auth-gate" aria-label="SmartFleet Sign In">
+    <!-- Top Floating Utility Bar -->
+    <div class="auth-utility-bar">
+      <div class="iot-status-pill">
+        <span class="pulse-dot"></span>
+        <span>IoT Fleet Portal &bull; Ready</span>
+      </div>
+      <div class="auth-controls">
+        <select id="auth-palette-select" class="palette-select" aria-label="Background Palette" title="Background Palette">
+          <option value="ocean" selected>Ocean Glass</option>
+          <option value="emerald">Emerald Mist</option>
+          <option value="aurora">Royal Aurora</option>
+          <option value="sunset">Sunset Indigo</option>
+        </select>
+        <button id="btn-auth-theme" class="theme-btn" type="button">
+          <span id="auth-theme-icon">🌙</span>
+          <span id="auth-theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Centered Glassmorphic Auth Card -->
+    <div class="auth-card">
+      <div class="auth-accent-bar"></div>
+
+      <div class="auth-hero">
+        <div class="auth-emblem" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14v-5l-2-5H7l-2 5v5z"></path>
+            <circle cx="7.5" cy="17.5" r="1.5"></circle>
+            <circle cx="16.5" cy="17.5" r="1.5"></circle>
+            <path d="M8.5 4a5 5 0 0 1 7 0"></path>
+            <path d="M6 2a8.5 8.5 0 0 1 12 0"></path>
+          </svg>
+        </div>
+        <h1 class="auth-title">SmartFleet</h1>
+        <p class="auth-subtitle">Smart Vehicle &amp; Telemetry Management</p>
+        <div class="auth-vehicle-pills">
+          <span class="v-tag">🚗 Car</span>
+          <span class="v-tag">🚛 Truck</span>
+          <span class="v-tag">⚡ Electric</span>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="tab-signin" class="auth-tab-btn active" type="button" role="tab">Sign In</button>
+        <button id="tab-register" class="auth-tab-btn" type="button" role="tab">Register Account</button>
+      </div>
+
+      <div class="auth-body">
+        <div id="auth-alert" class="alert-box alert-error hidden" style="margin-bottom:14px;"></div>
+
+        <!-- Sign In Form -->
+        <form id="form-signin" class="form-stack" novalidate>
+          <div>
+            <label class="field-label" for="login-username">Username <span class="req">*</span></label>
+            <input id="login-username" class="input" type="text" placeholder="Enter username" autocomplete="username" required />
+          </div>
+          <div>
+            <label class="field-label" for="login-password">Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input id="login-password" class="input" type="password" placeholder="Enter password" autocomplete="current-password" required />
+              <button id="btn-toggle-login-pw" class="eye-btn" type="button" title="Show/Hide Password">👁️</button>
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input id="login-remember" type="checkbox" checked />
+            <span>Keep me signed in</span>
+          </label>
+          <button class="btn btn-primary btn-full" type="submit" style="padding:12px 16px;">Access Fleet Dashboard &rarr;</button>
+
+          <div class="demo-hint">
+            <div><strong>Demo Quick-Fill Accounts:</strong></div>
+            <div class="demo-chips">
+              <button class="demo-chip" type="button" data-demo-u="admin" data-demo-p="admin123">🛡️ admin / admin123</button>
+              <button class="demo-chip" type="button" data-demo-u="fleet" data-demo-p="fleet2026">🚘 fleet / fleet2026</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Register Account Form -->
+        <form id="form-register" class="form-stack hidden" novalidate>
+          <div>
+            <label class="field-label" for="reg-fullname">Full Name <span class="req">*</span></label>
+            <input id="reg-fullname" class="input" type="text" placeholder="e.g., Alex Morgan" required />
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div>
+              <label class="field-label" for="reg-username">Username <span class="req">*</span></label>
+              <input id="reg-username" class="input" type="text" placeholder="Choose username" required />
+            </div>
+            <div>
+              <label class="field-label" for="reg-role">Role <span class="req">*</span></label>
+              <select id="reg-role" class="select">
+                <option value="Fleet Admin">Fleet Admin</option>
+                <option value="Fleet Manager" selected>Fleet Manager</option>
+                <option value="Telemetry Operator">Telemetry Operator</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="reg-password">Password (min 6 chars) <span class="req">*</span></label>
+            <input id="reg-password" class="input" type="password" placeholder="Create password" required />
+          </div>
+          <div>
+            <label class="field-label" for="reg-confirm">Confirm Password <span class="req">*</span></label>
+            <input id="reg-confirm" class="input" type="password" placeholder="Re-enter password" required />
+          </div>
+          <button class="btn btn-primary btn-full" type="submit" style="padding:12px 16px;">Create Account &amp; Sign In</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="auth-footer-note">SmartFleet Vehicle Management &bull; Offline-Ready Web Portal</div>
+  </section>
+
+  <!-- ==================== 3. MAIN 4-PAGE PORTAL SHELL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-row-1">
+          <div class="brand-group">
+            <div class="brand-logo" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 17h14v-5l-2-5H7l-2 5v5z"></path>
+                <circle cx="7.5" cy="17.5" r="1.5"></circle>
+                <circle cx="16.5" cy="17.5" r="1.5"></circle>
+                <path d="M8.5 4a5 5 0 0 1 7 0"></path>
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title">SmartFleet</h1>
+              <p class="brand-sub">Smart Vehicle Management System</p>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <span class="user-pill">
+              👤 <span id="user-name-badge">Fleet Admin</span>
+              <span id="user-role-badge" class="badge badge-primary" style="font-size:10px; padding:2px 6px;">Fleet Admin</span>
+            </span>
+            <select id="portal-palette-select" class="palette-select" aria-label="Background Palette" title="Background Palette">
+              <option value="ocean" selected>Ocean Glass</option>
+              <option value="emerald">Emerald Mist</option>
+              <option value="aurora">Royal Aurora</option>
+              <option value="sunset">Sunset Indigo</option>
+            </select>
+            <button id="btn-portal-theme" class="theme-btn" type="button">
+              <span id="portal-theme-icon">🌙</span>
+              <span id="portal-theme-label">Dark</span>
+            </button>
+            <button id="btn-logout" class="btn btn-ghost btn-sm" type="button">Logout</button>
+          </div>
+        </div>
+
+        <!-- Clean 4-Page Navigation Tabs -->
+        <nav class="nav-tabs" aria-label="Portal Navigation">
+          <button class="nav-tab active" data-page="add" type="button">+ Add Vehicle</button>
+          <button class="nav-tab" data-page="details" type="button">
+            Get Vehicle Details <span id="nav-vehicle-count" class="nav-count">0</span>
+          </button>
+          <button class="nav-tab" data-page="analytics" type="button">Analytics &amp; Insights</button>
+          <button class="nav-tab" data-page="compare" type="button">Compare Vehicles</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- ==================== PAGE 1: ADD VEHICLE (#add) ==================== -->
+      <section id="page-add" class="page-section">
+        <div class="page-header">
+          <div>
+            <h2 id="p1-heading" class="page-title">Add Smart Vehicle</h2>
+            <p class="page-desc">Enroll a Car, Commercial Truck, or Electric Car with real-time range and telemetry calculation.</p>
+          </div>
+          <button id="btn-p1-goto-details" class="btn btn-secondary" type="button">
+            View Fleet Directory (<span id="p1-count-label">0</span>) &rarr;
+          </button>
+        </div>
+
+        <div id="p1-success-banner" class="alert-box alert-success hidden" style="margin-bottom:18px;">
+          <span id="p1-success-text">Vehicle saved successfully!</span>
+          <button id="btn-banner-details" class="btn btn-success btn-sm" type="button">View Fleet Directory &rarr;</button>
+        </div>
+
+        <div class="add-layout">
+          <!-- Left: Multi-Section Vehicle Enrollment Form -->
+          <div class="glass-card">
+            <div class="card-head">
+              <h3 id="form-card-title">Vehicle Enrollment Form</h3>
+              <span id="edit-mode-pill" class="badge badge-warning hidden">Editing Record (Reg No Locked)</span>
+            </div>
+
+            <form id="vehicle-form" class="card-pad form-stack" novalidate>
+              <!-- Vehicle Type Selector -->
+              <div>
+                <label class="field-label">Vehicle Type <span class="req">*</span></label>
+                <div class="type-selector" role="group" aria-label="Vehicle Type">
+                  <button class="type-pill-btn active" data-vtype="Car" type="button">
+                    <span>🚗 Car</span>
+                    <span class="sub">Petrol / Diesel / Hybrid</span>
+                  </button>
+                  <button class="type-pill-btn" data-vtype="Truck" type="button">
+                    <span>🚛 Truck</span>
+                    <span class="sub">Cargo &amp; Load Factor</span>
+                  </button>
+                  <button class="type-pill-btn" data-vtype="Electric Car" type="button">
+                    <span>⚡ Electric Car</span>
+                    <span class="sub">Zero-Emission EV</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Common Base Vehicle Fields -->
+              <div class="grid-3">
+                <div>
+                  <label class="field-label" for="f-reg">Registration Number <span class="req">*</span></label>
+                  <input id="f-reg" class="input mono" type="text" placeholder="e.g., KA-01-SF-2026" style="text-transform:uppercase;" required />
+                </div>
+                <div>
+                  <label class="field-label" for="f-brand">Manufacturer / Brand <span class="req">*</span></label>
+                  <input id="f-brand" class="input" type="text" placeholder="e.g., Tata, Tesla, Volvo" required />
+                </div>
+                <div>
+                  <label class="field-label" for="f-model">Vehicle Model / Name <span class="req">*</span></label>
+                  <input id="f-model" class="input" type="text" placeholder="e.g., Nexon EV, Model 3" required />
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div>
+                  <label class="field-label" for="f-owner">Owner / Driver Name <span class="req">*</span></label>
+                  <input id="f-owner" class="input" type="text" placeholder="Enter full name" required />
+                </div>
+                <div>
+                  <label class="field-label" for="f-year">Model Year <span class="req">*</span></label>
+                  <input id="f-year" class="input mono" type="number" min="1990" max="2030" value="2025" required />
+                </div>
+                <div>
+                  <label class="field-label" for="f-zone">GPS Location / City <span class="req">*</span></label>
+                  <input id="f-zone" class="input" type="text" placeholder="e.g., Bengaluru, Mumbai" required />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="f-iot">IoT Connected <span class="req">*</span></label>
+                  <select id="f-iot" class="select">
+                    <option value="Enabled" selected>Enabled (Live Telemetry)</option>
+                    <option value="Offline">Offline (Disconnected)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="f-status">Maintenance Status <span class="req">*</span></label>
+                  <select id="f-status" class="select">
+                    <option value="Active" selected>Active</option>
+                    <option value="Service Due">Service Due</option>
+                    <option value="Alert">Alert</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Dynamic Type-Specific Specs: CAR -->
+              <div id="fields-car" class="form-stack" style="border-top:1px solid var(--border-subtle); padding-top:14px;">
+                <div class="grid-3">
+                  <div>
+                    <label class="field-label" for="c-fuel-type">Fuel Type <span class="req">*</span></label>
+                    <select id="c-fuel-type" class="select">
+                      <option value="Petrol">Petrol</option>
+                      <option value="Diesel">Diesel</option>
+                      <option value="Hybrid">Hybrid</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="c-tank">Fuel Tank Capacity (L) <span class="req">*</span></label>
+                    <input id="c-tank" class="input mono" type="number" step="0.5" min="5" max="200" value="45" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="c-level">Fuel Level (%) <span class="req">*</span></label>
+                    <input id="c-level" class="input mono" type="number" min="0" max="100" value="80" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label class="field-label" for="c-mileage">Mileage (km/L) <span class="req">*</span></label>
+                    <input id="c-mileage" class="input mono" type="number" step="0.1" min="1" max="60" value="18" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="c-seats">Seating Capacity <span class="req">*</span></label>
+                    <input id="c-seats" class="input mono" type="number" min="2" max="9" value="5" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dynamic Type-Specific Specs: TRUCK -->
+              <div id="fields-truck" class="form-stack hidden" style="border-top:1px solid var(--border-subtle); padding-top:14px;">
+                <div class="grid-3">
+                  <div>
+                    <label class="field-label" for="t-payload">Cargo Capacity (Tons) <span class="req">*</span></label>
+                    <input id="t-payload" class="input mono" type="number" step="0.5" min="1" max="80" value="12" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="t-load">Current Load (Tons) <span class="req">*</span></label>
+                    <input id="t-load" class="input mono" type="number" step="0.5" min="0" max="80" value="6" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="t-axles">Axle Count <span class="req">*</span></label>
+                    <select id="t-axles" class="select">
+                      <option value="2">2 Axles</option>
+                      <option value="3" selected>3 Axles</option>
+                      <option value="4">4 Axles</option>
+                      <option value="6">6 Axles</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-3">
+                  <div>
+                    <label class="field-label" for="t-tank">Fuel Tank Capacity (L) <span class="req">*</span></label>
+                    <input id="t-tank" class="input mono" type="number" step="5" min="40" max="1200" value="300" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="t-level">Fuel Level (%) <span class="req">*</span></label>
+                    <input id="t-level" class="input mono" type="number" min="0" max="100" value="80" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="t-mileage">Mileage (km/L) <span class="req">*</span></label>
+                    <input id="t-mileage" class="input mono" type="number" step="0.1" min="1" max="20" value="4.5" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dynamic Type-Specific Specs: ELECTRIC CAR -->
+              <div id="fields-ev" class="form-stack hidden" style="border-top:1px solid var(--border-subtle); padding-top:14px;">
+                <div class="grid-3">
+                  <div>
+                    <label class="field-label" for="e-battery">Battery Capacity (kWh) <span class="req">*</span></label>
+                    <input id="e-battery" class="input mono" type="number" step="0.5" min="10" max="200" value="45" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="e-charge">Battery Charge (%) <span class="req">*</span></label>
+                    <input id="e-charge" class="input mono" type="number" min="0" max="100" value="85" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="e-eff">Efficiency (km/kWh) <span class="req">*</span></label>
+                    <input id="e-eff" class="input mono" type="number" step="0.1" min="1" max="20" value="7.5" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label class="field-label" for="e-fast">Fast-Charge Support <span class="req">*</span></label>
+                    <select id="e-fast" class="select">
+                      <option value="Yes" selected>Yes (DC Fast Charge)</option>
+                      <option value="No">No (AC Only)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="e-regen">Regenerative Braking <span class="req">*</span></label>
+                    <select id="e-regen" class="select">
+                      <option value="Standard">Standard</option>
+                      <option value="Enhanced" selected>Enhanced (One-Pedal)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div id="f-error-box" class="alert-box alert-error hidden"></div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:4px;">
+                <button id="btn-submit-vehicle" class="btn btn-primary" style="flex:1;" type="submit">Save Vehicle Record</button>
+                <button id="btn-reset-form" class="btn btn-secondary" type="button">Reset Form</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Sticky Live Vehicle Telemetry Scorecard -->
+          <div class="glass-card sticky-scorecard">
+            <div class="card-head">
+              <h3>Live Vehicle Telemetry Scorecard</h3>
+              <span id="pv-type-badge" class="badge badge-primary">Car</span>
+            </div>
+            <div class="card-pad">
+              <div class="score-banner">
+                <div style="min-width:0;">
+                  <div id="pv-reg" class="mono" style="font-size:12px; font-weight:700; color:var(--brand-primary);">REG: —</div>
+                  <div id="pv-model" style="font-size:16.5px; font-weight:800; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Brand &amp; Model</div>
+                  <div id="pv-owner" style="font-size:12px; color:var(--text-muted); margin-top:2px;">Driver: — &bull; Year: 2025 &bull; City: —</div>
+                </div>
+                <div id="pv-icon" class="avatar-box">🚗</div>
+              </div>
+
+              <div class="grid-2" style="margin-bottom:14px;">
+                <div class="kpi-card" style="padding:12px;">
+                  <div class="kpi-label">Remaining Range</div>
+                  <div id="pv-curr-range" class="kpi-value mono" style="font-size:21px; color:var(--brand-primary);">648 km</div>
+                </div>
+                <div class="kpi-card" style="padding:12px;">
+                  <div class="kpi-label">Max Full Range</div>
+                  <div id="pv-max-range" class="kpi-value mono" style="font-size:21px;">810 km</div>
+                </div>
+              </div>
+
+              <div style="margin-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:600;">
+                  <span id="pv-energy-label">Fuel Level</span>
+                  <span id="pv-energy-pct" class="mono">80%</span>
+                </div>
+                <div class="bar-track">
+                  <div id="pv-energy-bar" class="bar-fill" style="width:80%;"></div>
+                </div>
+              </div>
+
+              <div id="pv-low-energy-warn" class="alert-box alert-warning hidden" style="margin-bottom:14px; font-size:12px;">
+                ⚠️ Low-Energy Warning: Fuel / Battery is below 20%. Refuel or recharge soon.
+              </div>
+
+              <div class="form-stack" style="gap:9px; font-size:13px; border-top:1px solid var(--border-subtle); padding-top:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="color:var(--text-muted);">Eco Rating</span>
+                  <span id="pv-eco-badge" class="badge badge-primary">B</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="color:var(--text-muted);">Maintenance Status</span>
+                  <span id="pv-status-badge" class="badge badge-success">Active</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="color:var(--text-muted);">IoT Connectivity</span>
+                  <span id="pv-iot-badge" class="badge badge-success">Enabled</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 2: GET VEHICLE DETAILS (#details) ==================== -->
+      <section id="page-details" class="page-section hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Get Vehicle Details</h2>
+            <p class="page-desc">Search, filter, inspect official telemetry reports, edit records, or export/backup fleet data.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-p2-add-new" class="btn btn-primary btn-sm" type="button">+ Add Vehicle</button>
+            <button id="btn-export-csv" class="btn btn-secondary btn-sm" type="button">⬇ Export CSV</button>
+            <button id="btn-backup-json" class="btn btn-secondary btn-sm" type="button">💾 Backup JSON</button>
+            <label class="btn btn-secondary btn-sm" style="margin:0;">
+              📂 Restore JSON
+              <input id="input-restore-json" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="btn-clear-all" class="btn btn-danger btn-sm" type="button">🗑 Clear All</button>
+          </div>
+        </div>
+
+        <!-- 4 KPI Summary Cards -->
+        <div class="grid-4" style="margin-bottom:18px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Vehicles</div>
+            <div id="d-kpi-total" class="kpi-value">0</div>
+            <div class="kpi-sub">Registered fleet units</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active Fleet</div>
+            <div id="d-kpi-active" class="kpi-value" style="color:var(--success);">0</div>
+            <div class="kpi-sub">Operational status</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Avg Remaining Range</div>
+            <div id="d-kpi-range" class="kpi-value" style="color:var(--brand-primary);">0 km</div>
+            <div class="kpi-sub">Across all vehicles</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Low Energy / Alerts</div>
+            <div id="d-kpi-alerts" class="kpi-value" style="color:var(--warning);">0</div>
+            <div class="kpi-sub">&lt;20% energy or Alert</div>
+          </div>
+        </div>
+
+        <!-- Directory Card -->
+        <div class="glass-card">
+          <div class="card-pad" style="border-bottom:1px solid var(--border-subtle);">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <input id="filter-search" class="input" type="text" placeholder="Search Reg No, Model, Brand, or Driver..." />
+                <select id="filter-type" class="select">
+                  <option value="ALL">All Types</option>
+                  <option value="Car">Car</option>
+                  <option value="Truck">Truck</option>
+                  <option value="Electric Car">Electric Car</option>
+                </select>
+                <select id="filter-status" class="select">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Service Due">Service Due</option>
+                  <option value="Alert">Alert</option>
+                </select>
+                <select id="filter-sort" class="select">
+                  <option value="newest">Sort: Newest</option>
+                  <option value="range-desc">Sort: Highest Range</option>
+                  <option value="reg-asc">Sort: Reg No A–Z</option>
+                  <option value="energy-desc">Sort: Energy Level</option>
+                </select>
+              </div>
+              <div class="mode-toggle">
+                <button id="view-table-btn" class="mode-btn active" type="button">Table</button>
+                <button id="view-grid-btn" class="mode-btn" type="button">Cards</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="details-table-wrap" class="table-wrap hidden">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reg Number</th>
+                  <th>Vehicle &amp; Type</th>
+                  <th>Driver &amp; Location</th>
+                  <th>Energy</th>
+                  <th>Remaining / Max Range</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="details-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="details-card-grid" class="vehicle-grid hidden"></div>
+
+          <div id="details-empty" class="empty-state">
+            <div class="empty-icon">🚘</div>
+            <h3 id="empty-title" style="margin:0 0 6px;">No Vehicles Registered Yet</h3>
+            <p id="empty-desc" style="margin:0 0 16px; color:var(--text-muted); font-size:13.5px;">
+              Enroll your first Car, Truck, or Electric Car on the Add Vehicle page to populate your fleet directory.
+            </p>
+            <button id="btn-empty-add" class="btn btn-primary" type="button">+ Add First Vehicle</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 3: ANALYTICS & INSIGHTS (#analytics) ==================== -->
+      <section id="page-analytics" class="page-section hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Analytics &amp; Fleet Insights</h2>
+            <p class="page-desc">Range comparisons by vehicle type, fleet composition, top range leaderboard, and telemetry alerts.</p>
+          </div>
+        </div>
+
+        <div class="grid-5" style="margin-bottom:18px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Vehicles</div>
+            <div id="a-kpi-total" class="kpi-value">0</div>
+            <div class="kpi-sub">Fleet size</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Fleet Avg Range</div>
+            <div id="a-kpi-avg" class="kpi-value" style="color:var(--brand-primary);">0 km</div>
+            <div class="kpi-sub">Remaining range</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">IoT Connected</div>
+            <div id="a-kpi-iot" class="kpi-value" style="color:var(--success);">0%</div>
+            <div class="kpi-sub">Telemetry enabled</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Electric Share</div>
+            <div id="a-kpi-ev" class="kpi-value" style="color:var(--success);">0%</div>
+            <div class="kpi-sub">Zero-emission EVs</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Alerts Count</div>
+            <div id="a-kpi-alerts" class="kpi-value" style="color:var(--danger);">0</div>
+            <div class="kpi-sub">&lt;20%, Service, Alert</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="glass-card">
+            <div class="card-head"><h3>Average Range by Vehicle Type (km)</h3></div>
+            <div id="svg-bar-chart" class="chart-box"></div>
+          </div>
+          <div class="glass-card">
+            <div class="card-head"><h3>Fleet Composition</h3></div>
+            <div id="svg-donut-chart" class="chart-box"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="card-head"><h3>🏆 Top 5 Longest-Range Vehicles</h3></div>
+            <div id="leaderboard-list" class="card-pad"></div>
+          </div>
+          <div class="glass-card">
+            <div class="card-head"><h3>⚠️ Telemetry &amp; Maintenance Alerts</h3></div>
+            <div id="alerts-list" class="card-pad"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 4: COMPARE VEHICLES (#compare) ==================== -->
+      <section id="page-compare" class="page-section hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Compare Vehicles</h2>
+            <p class="page-desc">Select any two registered vehicles for a side-by-side range, energy, eco rating, and telemetry comparison.</p>
+          </div>
+        </div>
+
+        <div class="glass-card card-pad" style="margin-bottom:18px;">
+          <div class="grid-3" style="align-items:end;">
+            <div>
+              <label class="field-label" for="cmp-v1">Vehicle A</label>
+              <select id="cmp-v1" class="select"></select>
+            </div>
+            <div>
+              <label class="field-label" for="cmp-v2">Vehicle B</label>
+              <select id="cmp-v2" class="select"></select>
+            </div>
+            <div>
+              <button id="btn-run-compare" class="btn btn-primary btn-full" type="button">Compare Vehicles</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="compare-output"></div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <span>SmartFleet &bull; Smart Vehicle &amp; Telemetry Management System</span>
+        <span>100% Offline-Ready Web Portal</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== OFFICIAL VEHICLE & TELEMETRY REPORT MODAL ==================== -->
+  <div id="modal-report" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="card-head">
+        <div>
+          <h3>Official Vehicle &amp; Telemetry Report</h3>
+          <div id="rep-subtitle" class="mono" style="font-size:12px; color:var(--text-muted);"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btn-ping-gps" class="btn btn-success btn-sm" type="button">📡 Ping GPS &amp; Run Diagnostics</button>
+          <button id="btn-print-report" class="btn btn-primary btn-sm" type="button">🖨 Print / Save PDF</button>
+          <button id="btn-close-report" class="btn btn-secondary btn-sm" type="button">✕ Close</button>
+        </div>
+      </div>
+      <div id="rep-body" class="card-pad"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRMATION MODAL (No confirm()) ==================== -->
+  <div id="modal-confirm" class="modal-overlay hidden">
+    <div class="modal-box modal-sm card-pad">
+      <h3 id="confirm-title" style="margin:0 0 8px;">Confirm Action</h3>
+      <p id="confirm-desc" style="margin:0 0 18px; font-size:13.5px; color:var(--text-muted);"></p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="btn-confirm-cancel" class="btn btn-secondary btn-sm" type="button">Cancel</button>
+        <button id="btn-confirm-ok" class="btn btn-danger btn-sm" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OFFICIAL PRINTABLE REPORT ==================== -->
+  <div id="print-report"></div>
+
+  <!-- ==================== TOAST STACK ==================== -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Clean SmartFleet Storage Keys
+      const FLEET_KEY = 'smartfleet_pro_vehicles_v1';
+      const THEME_KEY = 'smartfleet_pro_theme_v1';
+      const PALETTE_KEY = 'smartfleet_pro_palette_v1';
+      const AUTH_USERS_KEY = 'smartfleet_pro_users_v1';
+      const AUTH_SESSION_KEY = 'smartfleet_pro_session_v1';
+
+      const DEFAULT_USERS = [
+        { fullname: 'Fleet Admin', username: 'admin', password: 'admin123', role: 'Fleet Admin' },
+        { fullname: 'Fleet Manager', username: 'fleet', password: 'fleet2026', role: 'Fleet Manager' }
+      ];
+
+      // State (Starts 100% empty if no saved fleet)
+      let vehicles = [];
+      let currentUser = null;
+      let activeType = 'Car'; // 'Car' | 'Truck' | 'Electric Car'
+      let viewMode = 'table'; // 'table' | 'grid'
+      let editingReg = null;
+      let activeReportReg = null;
+      let confirmHandler = null;
+
+      // ==================== HELPERS & POLYMORPHIC RANGE ENGINE ====================
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      }
+
+      function showToast(msg, type = 'success') {
+        const stack = document.getElementById('toast-stack');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.style.background = type === 'error' ? '#dc2626' : type === 'info' ? '#1e293b' : '#059669';
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
+
+      function typeIcon(type) {
+        if (type === 'Truck') return '🚛';
+        if (type === 'Electric Car') return '⚡';
+        return '🚗';
+      }
+
+      function statusBadgeClass(st) {
+        if (st === 'Active') return 'badge-success';
+        if (st === 'Service Due') return 'badge-warning';
+        return 'badge-danger';
+      }
+
+      function computeTelemetry(type, specs) {
+        let maxRange = 0, currentRange = 0, energyLevel = 0, ecoRating = 'C', ecoClass = 'badge-primary';
+
+        if (type === 'Car') {
+          const tank = Math.max(0, Number(specs.tankCapacity) || 0);
+          const mileage = Math.max(0, Number(specs.mileage) || 0);
+          energyLevel = Math.min(100, Math.max(0, Number(specs.fuelLevel) || 0));
+          maxRange = Math.round(tank * mileage);
+          currentRange = Math.round((tank * (energyLevel / 100)) * mileage);
+          if (specs.fuelType === 'Hybrid' || mileage >= 22) {
+            ecoRating = 'A';
+            ecoClass = 'badge-success';
+          } else if (mileage >= 15) {
+            ecoRating = 'B';
+            ecoClass = 'badge-primary';
+          } else {
+            ecoRating = 'C';
+            ecoClass = 'badge-warning';
+          }
+        } else if (type === 'Truck') {
+          const tank = Math.max(0, Number(specs.tankCapacity) || 0);
+          const mileage = Math.max(0, Number(specs.mileage) || 0);
+          const payload = Math.max(1, Number(specs.payloadCapacity) || 1);
+          const load = Math.max(0, Number(specs.currentLoad) || 0);
+          energyLevel = Math.min(100, Math.max(0, Number(specs.fuelLevel) || 0));
+          const loadFactor = Math.max(0.65, 1 - (load / payload) * 0.25);
+          maxRange = Math.round(tank * mileage * loadFactor);
+          currentRange = Math.round((tank * (energyLevel / 100)) * mileage * loadFactor);
+          ecoRating = mileage >= 6 ? 'C' : 'D';
+          ecoClass = 'badge-warning';
+        } else {
+          // Electric Car
+          const battery = Math.max(0, Number(specs.batteryCapacity) || 0);
+          const eff = Math.max(0, Number(specs.efficiency) || 0);
+          energyLevel = Math.min(100, Math.max(0, Number(specs.batteryCharge) || 0));
+          maxRange = Math.round(battery * eff);
+          currentRange = Math.round((battery * (energyLevel / 100)) * eff);
+          ecoRating = 'A+';
+          ecoClass = 'badge-success';
+        }
+
+        return { maxRange, currentRange, energyLevel, ecoRating, ecoClass };
+      }
+
+      // ==================== STORAGE ====================
+      function loadFleet() {
+        try {
+          const raw = localStorage.getItem(FLEET_KEY);
+          vehicles = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(vehicles)) vehicles = [];
+        } catch (e) {
+          vehicles = [];
+        }
+      }
+
+      function saveFleet() {
+        try { localStorage.setItem(FLEET_KEY, JSON.stringify(vehicles)); } catch (e) {}
+      }
+
+      function getUsers() {
+        try {
+          const raw = localStorage.getItem(AUTH_USERS_KEY);
+          const custom = raw ? JSON.parse(raw) : [];
+          return [...DEFAULT_USERS, ...(Array.isArray(custom) ? custom : [])];
+        } catch (e) {
+          return [...DEFAULT_USERS];
+        }
+      }
+
+      function saveCustomUser(user) {
+        try {
+          const raw = localStorage.getItem(AUTH_USERS_KEY);
+          const custom = raw ? JSON.parse(raw) : [];
+          custom.push(user);
+          localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(custom));
+        } catch (e) {}
+      }
+
+      // ==================== THEME & 4-PALETTE BACKDROP ====================
+      function applyTheme(theme) {
+        const t = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        const icon = t === 'dark' ? '☀️' : '🌙';
+        const label = t === 'dark' ? 'Light' : 'Dark';
+        document.getElementById('auth-theme-icon').textContent = icon;
+        document.getElementById('auth-theme-label').textContent = label;
+        document.getElementById('portal-theme-icon').textContent = icon;
+        document.getElementById('portal-theme-label').textContent = label;
+        try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+      }
+
+      function applyPalette(palette) {
+        const valid = ['ocean', 'emerald', 'aurora', 'sunset'].includes(palette) ? palette : 'ocean';
+        document.documentElement.setAttribute('data-palette', valid);
+        document.getElementById('auth-palette-select').value = valid;
+        document.getElementById('portal-palette-select').value = valid;
+        try { localStorage.setItem(PALETTE_KEY, valid); } catch (e) {}
+      }
+
+      // ==================== AUTHENTICATION ====================
+      function showAuthAlert(msg) {
+        const box = document.getElementById('auth-alert');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+      }
+
+      function unlockPortal(user, remember = false) {
+        currentUser = user;
+        try {
+          if (remember) {
+            localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(user));
+            sessionStorage.removeItem(AUTH_SESSION_KEY);
+          } else {
+            sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(user));
+            localStorage.removeItem(AUTH_SESSION_KEY);
+          }
+        } catch (e) {}
+
+        document.getElementById('user-name-badge').textContent = user.fullname;
+        document.getElementById('user-role-badge').textContent = user.role || 'Fleet Admin';
+        document.getElementById('auth-gate').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+        syncCounts();
+        navigateTo('add');
+      }
+
+      function logoutPortal() {
+        currentUser = null;
+        try {
+          localStorage.removeItem(AUTH_SESSION_KEY);
+          sessionStorage.removeItem(AUTH_SESSION_KEY);
+        } catch (e) {}
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('auth-gate').classList.remove('hidden');
+        document.getElementById('auth-alert').classList.add('hidden');
+        showToast('Logged out safely. Saved vehicles are preserved.', 'info');
+      }
+
+      // ==================== 4-PAGE NAVIGATION ====================
+      function navigateTo(page) {
+        const valid = ['add', 'details', 'analytics', 'compare'].includes(page) ? page : 'add';
+        document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+        document.getElementById(`page-${valid}`).classList.remove('hidden');
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.page === valid);
+        });
+        if (valid === 'details') renderDetailsPage();
+        if (valid === 'analytics') renderAnalyticsPage();
+        if (valid === 'compare') renderCompareSelectors();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function syncCounts() {
+        document.getElementById('nav-vehicle-count').textContent = vehicles.length;
+        document.getElementById('p1-count-label').textContent = vehicles.length;
+      }
+
+      // ==================== PAGE 1: DYNAMIC SUBCLASS FORM & LIVE SCORECARD ====================
+      function setVehicleType(type) {
+        activeType = ['Car', 'Truck', 'Electric Car'].includes(type) ? type : 'Car';
+        document.querySelectorAll('.type-pill-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.vtype === activeType);
+        });
+        document.getElementById('fields-car').classList.toggle('hidden', activeType !== 'Car');
+        document.getElementById('fields-truck').classList.toggle('hidden', activeType !== 'Truck');
+        document.getElementById('fields-ev').classList.toggle('hidden', activeType !== 'Electric Car');
+        updateLivePreview();
+      }
+
+      function readCurrentSpecs() {
+        if (activeType === 'Car') {
+          return {
+            fuelType: document.getElementById('c-fuel-type').value,
+            tankCapacity: Number(document.getElementById('c-tank').value) || 0,
+            fuelLevel: Number(document.getElementById('c-level').value) || 0,
+            mileage: Number(document.getElementById('c-mileage').value) || 0,
+            seats: Number(document.getElementById('c-seats').value) || 5
+          };
+        }
+        if (activeType === 'Truck') {
+          return {
+            payloadCapacity: Number(document.getElementById('t-payload').value) || 0,
+            currentLoad: Number(document.getElementById('t-load').value) || 0,
+            axles: Number(document.getElementById('t-axles').value) || 3,
+            tankCapacity: Number(document.getElementById('t-tank').value) || 0,
+            fuelLevel: Number(document.getElementById('t-level').value) || 0,
+            mileage: Number(document.getElementById('t-mileage').value) || 0
+          };
+        }
+        return {
+          batteryCapacity: Number(document.getElementById('e-battery').value) || 0,
+          batteryCharge: Number(document.getElementById('e-charge').value) || 0,
+          efficiency: Number(document.getElementById('e-eff').value) || 0,
+          fastCharge: document.getElementById('e-fast').value,
+          regenBraking: document.getElementById('e-regen').value
+        };
+      }
+
+      function updateLivePreview() {
+        const reg = document.getElementById('f-reg').value.trim().toUpperCase();
+        const brand = document.getElementById('f-brand').value.trim();
+        const model = document.getElementById('f-model').value.trim();
+        const owner = document.getElementById('f-owner').value.trim();
+        const year = document.getElementById('f-year').value.trim() || '2025';
+        const zone = document.getElementById('f-zone').value.trim();
+        const iot = document.getElementById('f-iot').value;
+        const status = document.getElementById('f-status').value;
+
+        const specs = readCurrentSpecs();
+        const t = computeTelemetry(activeType, specs);
+
+        document.getElementById('pv-type-badge').textContent = activeType;
+        document.getElementById('pv-type-badge').className = `badge ${activeType === 'Electric Car' ? 'badge-success' : activeType === 'Truck' ? 'badge-warning' : 'badge-primary'}`;
+        document.getElementById('pv-icon').textContent = typeIcon(activeType);
+        document.getElementById('pv-reg').textContent = `REG: ${reg || '—'}`;
+        document.getElementById('pv-model').textContent = (brand || model) ? `${brand} ${model}`.trim() : 'Brand & Model';
+        document.getElementById('pv-owner').textContent = `Driver: ${owner || '—'} • Year: ${year} • City: ${zone || '—'}`;
+
+        document.getElementById('pv-curr-range').textContent = `${t.currentRange} km`;
+        document.getElementById('pv-max-range').textContent = `${t.maxRange} km`;
+        document.getElementById('pv-energy-label').textContent = activeType === 'Electric Car' ? 'Battery Charge' : 'Fuel Level';
+        document.getElementById('pv-energy-pct').textContent = `${t.energyLevel}%`;
+
+        const bar = document.getElementById('pv-energy-bar');
+        bar.style.width = `${t.energyLevel}%`;
+        bar.className = 'bar-fill';
+        if (t.energyLevel < 20) bar.classList.add('danger');
+        else if (t.energyLevel < 45) bar.classList.add('warn');
+        else if (activeType === 'Electric Car') bar.classList.add('ev');
+
+        document.getElementById('pv-low-energy-warn').classList.toggle('hidden', t.energyLevel >= 20);
+
+        const ecoEl = document.getElementById('pv-eco-badge');
+        ecoEl.textContent = `Grade ${t.ecoRating}`;
+        ecoEl.className = `badge ${t.ecoClass}`;
+
+        const stEl = document.getElementById('pv-status-badge');
+        stEl.textContent = status;
+        stEl.className = `badge ${statusBadgeClass(status)}`;
+
+        const iotEl = document.getElementById('pv-iot-badge');
+        iotEl.textContent = iot;
+        iotEl.className = `badge ${iot === 'Enabled' ? 'badge-success' : 'badge-neutral'}`;
+      }
+
+      function resetVehicleForm(hideBanner = false) {
+        editingReg = null;
+        document.getElementById('vehicle-form').reset();
+        document.getElementById('f-reg').disabled = false;
+        document.getElementById('f-year').value = '2025';
+        document.getElementById('p1-heading').textContent = 'Add Smart Vehicle';
+        document.getElementById('form-card-title').textContent = 'Vehicle Enrollment Form';
+        document.getElementById('edit-mode-pill').classList.add('hidden');
+        document.getElementById('btn-submit-vehicle').textContent = 'Save Vehicle Record';
+        document.getElementById('btn-reset-form').textContent = 'Reset Form';
+        document.getElementById('f-error-box').classList.add('hidden');
+        if (hideBanner) document.getElementById('p1-success-banner').classList.add('hidden');
+        setVehicleType('Car');
+      }
+
+      function startEditVehicle(reg) {
+        const v = vehicles.find(item => item.reg === reg);
+        if (!v) return;
+        editingReg = v.reg;
+        document.getElementById('p1-success-banner').classList.add('hidden');
+        document.getElementById('f-error-box').classList.add('hidden');
+
+        setVehicleType(v.type);
+        document.getElementById('f-reg').value = v.reg;
+        document.getElementById('f-reg').disabled = true;
+        document.getElementById('f-brand').value = v.brand;
+        document.getElementById('f-model').value = v.model;
+        document.getElementById('f-owner').value = v.owner;
+        document.getElementById('f-year').value = v.year;
+        document.getElementById('f-zone').value = v.zone;
+        document.getElementById('f-iot').value = v.iot;
+        document.getElementById('f-status').value = v.status;
+
+        if (v.type === 'Car') {
+          document.getElementById('c-fuel-type').value = v.specs.fuelType;
+          document.getElementById('c-tank').value = v.specs.tankCapacity;
+          document.getElementById('c-level').value = v.specs.fuelLevel;
+          document.getElementById('c-mileage').value = v.specs.mileage;
+          document.getElementById('c-seats').value = v.specs.seats;
+        } else if (v.type === 'Truck') {
+          document.getElementById('t-payload').value = v.specs.payloadCapacity;
+          document.getElementById('t-load').value = v.specs.currentLoad;
+          document.getElementById('t-axles').value = v.specs.axles;
+          document.getElementById('t-tank').value = v.specs.tankCapacity;
+          document.getElementById('t-level').value = v.specs.fuelLevel;
+          document.getElementById('t-mileage').value = v.specs.mileage;
+        } else {
+          document.getElementById('e-battery').value = v.specs.batteryCapacity;
+          document.getElementById('e-charge').value = v.specs.batteryCharge;
+          document.getElementById('e-eff').value = v.specs.efficiency;
+          document.getElementById('e-fast').value = v.specs.fastCharge;
+          document.getElementById('e-regen').value = v.specs.regenBraking;
+        }
+
+        document.getElementById('p1-heading').textContent = 'Update Vehicle Record';
+        document.getElementById('form-card-title').textContent = `Editing: ${v.reg}`;
+        document.getElementById('edit-mode-pill').classList.remove('hidden');
+        document.getElementById('btn-submit-vehicle').textContent = 'Update Vehicle Record';
+        document.getElementById('btn-reset-form').textContent = 'Cancel Edit';
+        updateLivePreview();
+        navigateTo('add');
+      }
+
+      // ==================== PAGE 2: GET VEHICLE DETAILS ====================
+      function renderDetailsPage() {
+        const total = vehicles.length;
+        document.getElementById('d-kpi-total').textContent = total;
+
+        if (total === 0) {
+          document.getElementById('d-kpi-active').textContent = '0';
+          document.getElementById('d-kpi-range').textContent = '0 km';
+          document.getElementById('d-kpi-alerts').textContent = '0';
+        } else {
+          const activeCount = vehicles.filter(v => v.status === 'Active').length;
+          const avgRange = Math.round(vehicles.reduce((s, v) => s + v.currentRange, 0) / total);
+          const alertCount = vehicles.filter(v => v.status === 'Alert' || v.status === 'Service Due' || v.energyLevel < 20).length;
+          document.getElementById('d-kpi-active').textContent = activeCount;
+          document.getElementById('d-kpi-range').textContent = `${avgRange} km`;
+          document.getElementById('d-kpi-alerts').textContent = alertCount;
+        }
+
+        const q = document.getElementById('filter-search').value.trim().toLowerCase();
+        const t = document.getElementById('filter-type').value;
+        const st = document.getElementById('filter-status').value;
+        const sort = document.getElementById('filter-sort').value;
+
+        let filtered = vehicles.filter(v => {
+          if (t !== 'ALL' && v.type !== t) return false;
+          if (st !== 'ALL' && v.status !== st) return false;
+          if (q && !(
+            v.reg.toLowerCase().includes(q) ||
+            v.model.toLowerCase().includes(q) ||
+            v.brand.toLowerCase().includes(q) ||
+            v.owner.toLowerCase().includes(q)
+          )) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (sort === 'newest') return b.createdAt - a.createdAt;
+          if (sort === 'range-desc') return b.currentRange - a.currentRange;
+          if (sort === 'reg-asc') return a.reg.localeCompare(b.reg);
+          if (sort === 'energy-desc') return b.energyLevel - a.energyLevel;
+          return 0;
+        });
+
+        const tableWrap = document.getElementById('details-table-wrap');
+        const gridWrap = document.getElementById('details-card-grid');
+        const emptyEl = document.getElementById('details-empty');
+
+        if (filtered.length === 0) {
+          tableWrap.classList.add('hidden');
+          gridWrap.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+          document.getElementById('empty-title').textContent = vehicles.length ? 'No Matching Vehicles Found' : 'No Vehicles Registered Yet';
+          document.getElementById('empty-desc').textContent = vehicles.length
+            ? 'Try adjusting your search query or filters.'
+            : 'Enroll your first Car, Truck, or Electric Car on the Add Vehicle page to populate your fleet directory.';
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+
+        if (viewMode === 'table') {
+          tableWrap.classList.remove('hidden');
+          gridWrap.classList.add('hidden');
+          document.getElementById('details-tbody').innerHTML = filtered.map(v => `
+            <tr>
+              <td class="mono" style="font-weight:700;">${escapeHtml(v.reg)}</td>
+              <td>
+                <div style="font-weight:700;">${typeIcon(v.type)} ${escapeHtml(v.brand)} ${escapeHtml(v.model)}</div>
+                <span class="badge ${v.type === 'Electric Car' ? 'badge-success' : v.type === 'Truck' ? 'badge-warning' : 'badge-primary'}" style="margin-top:3px;">${escapeHtml(v.type)} &bull; ${v.year}</span>
+              </td>
+              <td>
+                <div style="font-weight:600;">${escapeHtml(v.owner)}</div>
+                <div style="font-size:11.5px; color:var(--text-muted);">📍 ${escapeHtml(v.zone)}</div>
+              </td>
+              <td>
+                <span class="badge ${v.energyLevel < 20 ? 'badge-danger' : v.energyLevel < 45 ? 'badge-warning' : 'badge-success'} mono">${v.energyLevel}%</span>
+              </td>
+              <td class="mono">
+                <strong style="color:var(--brand-primary);">${v.currentRange} km</strong>
+                <span style="font-size:11.5px; color:var(--text-muted);">/ ${v.maxRange} km</span>
+              </td>
+              <td><span class="badge ${statusBadgeClass(v.status)}">${escapeHtml(v.status)}</span></td>
+              <td style="text-align:right; white-space:nowrap;">
+                <button class="btn btn-secondary btn-sm" data-act="report" data-reg="${escapeHtml(v.reg)}" type="button">Telemetry Report</button>
+                <button class="btn btn-ghost btn-sm" data-act="edit" data-reg="${escapeHtml(v.reg)}" type="button">Edit</button>
+                <button class="btn btn-danger btn-sm" data-act="delete" data-reg="${escapeHtml(v.reg)}" type="button">Delete</button>
+              </td>
+            </tr>
+          `).join('');
+        } else {
+          tableWrap.classList.add('hidden');
+          gridWrap.classList.remove('hidden');
+          gridWrap.innerHTML = filtered.map(v => `
+            <div class="vehicle-card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                  <div class="mono" style="font-size:12px; font-weight:700; color:var(--brand-primary);">${escapeHtml(v.reg)}</div>
+                  <div style="font-size:15.5px; font-weight:800; margin-top:2px;">${typeIcon(v.type)} ${escapeHtml(v.brand)} ${escapeHtml(v.model)}</div>
+                  <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(v.owner)} &bull; 📍 ${escapeHtml(v.zone)}</div>
+                </div>
+                <span class="badge ${statusBadgeClass(v.status)}">${escapeHtml(v.status)}</span>
+              </div>
+              <div class="grid-2" style="gap:8px; font-size:12.5px;">
+                <div><span style="color:var(--text-muted);">Range:</span> <strong class="mono">${v.currentRange} km</strong></div>
+                <div><span style="color:var(--text-muted);">Max:</span> <strong class="mono">${v.maxRange} km</strong></div>
+                <div><span style="color:var(--text-muted);">Energy:</span> <span class="badge ${v.energyLevel < 20 ? 'badge-danger' : 'badge-success'} mono">${v.energyLevel}%</span></div>
+                <div><span style="color:var(--text-muted);">Eco:</span> <strong>Grade ${escapeHtml(v.ecoRating)}</strong></div>
+              </div>
+              <div style="display:flex; gap:6px; padding-top:6px; border-top:1px solid var(--border-subtle);">
+                <button class="btn btn-secondary btn-sm" style="flex:1;" data-act="report" data-reg="${escapeHtml(v.reg)}" type="button">Telemetry Report</button>
+                <button class="btn btn-ghost btn-sm" data-act="edit" data-reg="${escapeHtml(v.reg)}" type="button">Edit</button>
+                <button class="btn btn-danger btn-sm" data-act="delete" data-reg="${escapeHtml(v.reg)}" type="button">Del</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // ==================== OFFICIAL VEHICLE & TELEMETRY REPORT MODAL ====================
+      function buildSpecsRows(v) {
+        if (v.type === 'Car') {
+          return `
+            <tr><td>Fuel Type</td><td class="mono">${escapeHtml(v.specs.fuelType)}</td></tr>
+            <tr><td>Fuel Tank Capacity</td><td class="mono">${v.specs.tankCapacity} L</td></tr>
+            <tr><td>Fuel Level</td><td class="mono">${v.specs.fuelLevel}%</td></tr>
+            <tr><td>Mileage</td><td class="mono">${v.specs.mileage} km/L</td></tr>
+            <tr><td>Seating Capacity</td><td class="mono">${v.specs.seats} Seats</td></tr>
+          `;
+        }
+        if (v.type === 'Truck') {
+          return `
+            <tr><td>Cargo Capacity</td><td class="mono">${v.specs.payloadCapacity} Tons</td></tr>
+            <tr><td>Current Load</td><td class="mono">${v.specs.currentLoad} Tons</td></tr>
+            <tr><td>Axle Count</td><td class="mono">${v.specs.axles} Axles</td></tr>
+            <tr><td>Fuel Tank Capacity</td><td class="mono">${v.specs.tankCapacity} L</td></tr>
+            <tr><td>Fuel Level</td><td class="mono">${v.specs.fuelLevel}%</td></tr>
+            <tr><td>Mileage</td><td class="mono">${v.specs.mileage} km/L</td></tr>
+          `;
+        }
+        return `
+          <tr><td>Battery Capacity</td><td class="mono">${v.specs.batteryCapacity} kWh</td></tr>
+          <tr><td>Battery Charge</td><td class="mono">${v.specs.batteryCharge}%</td></tr>
+          <tr><td>Efficiency</td><td class="mono">${v.specs.efficiency} km/kWh</td></tr>
+          <tr><td>Fast-Charge Support</td><td class="mono">${escapeHtml(v.specs.fastCharge)}</td></tr>
+          <tr><td>Regenerative Braking</td><td class="mono">${escapeHtml(v.specs.regenBraking)}</td></tr>
+        `;
+      }
+
+      function openReportModal(reg) {
+        const v = vehicles.find(item => item.reg === reg);
+        if (!v) return;
+        activeReportReg = v.reg;
+        document.getElementById('rep-subtitle').textContent = `${v.reg} • ${v.type} • ${v.zone}`;
+
+        const specsRows = buildSpecsRows(v);
+
+        document.getElementById('rep-body').innerHTML = `
+          <div style="text-align:center; padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--border-subtle);">
+            <div style="font-size:15px; font-weight:800;">SmartFleet — Official Vehicle &amp; Telemetry Report</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Connected Fleet Management &amp; Diagnostics Summary</div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px; font-size:13.5px;">
+            <div><strong>Registration No:</strong> <span class="mono">${escapeHtml(v.reg)}</span></div>
+            <div><strong>Vehicle Type:</strong> <span class="badge badge-primary">${escapeHtml(v.type)}</span></div>
+            <div><strong>Brand &amp; Model:</strong> ${escapeHtml(v.brand)} ${escapeHtml(v.model)} (${v.year})</div>
+            <div><strong>Owner / Driver:</strong> ${escapeHtml(v.owner)}</div>
+            <div><strong>GPS Location:</strong> ${escapeHtml(v.zone)}</div>
+            <div><strong>Status &amp; IoT:</strong> <span class="badge ${statusBadgeClass(v.status)}">${escapeHtml(v.status)}</span> &bull; ${escapeHtml(v.iot)}</div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:16px;">
+            <table>
+              <thead><tr><th>Specification</th><th>Recorded Value</th></tr></thead>
+              <tbody>${specsRows}</tbody>
+            </table>
+          </div>
+
+          <div class="grid-3">
+            <div class="kpi-card" style="padding:10px;"><div class="kpi-label">Remaining Range</div><div class="mono" style="font-weight:800; color:var(--brand-primary);">${v.currentRange} km</div></div>
+            <div class="kpi-card" style="padding:10px;"><div class="kpi-label">Max Full Range</div><div class="mono" style="font-weight:800;">${v.maxRange} km</div></div>
+            <div class="kpi-card" style="padding:10px;"><div class="kpi-label">Eco Rating</div><div style="font-weight:800;">Grade ${escapeHtml(v.ecoRating)}</div></div>
+          </div>
+
+          <div id="live-diag-output" class="diag-box hidden"></div>
+        `;
+
+        // Clean white-background printable report
+        document.getElementById('print-report').innerHTML = `
+          <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:12px; margin-bottom:16px;">
+            <h2 style="margin:0;">SmartFleet — Official Vehicle &amp; Telemetry Report</h2>
+            <p style="margin:4px 0 0;">Connected Vehicle Specification &amp; Diagnostics Record</p>
+          </div>
+          <p><strong>Registration No:</strong> ${escapeHtml(v.reg)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Type:</strong> ${escapeHtml(v.type)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Vehicle:</strong> ${escapeHtml(v.brand)} ${escapeHtml(v.model)} (${v.year})</p>
+          <p><strong>Owner / Driver:</strong> ${escapeHtml(v.owner)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>GPS Location:</strong> ${escapeHtml(v.zone)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Status:</strong> ${escapeHtml(v.status)} (IoT: ${escapeHtml(v.iot)})</p>
+          <table>
+            <thead><tr><th>Specification</th><th>Recorded Value</th></tr></thead>
+            <tbody>${specsRows}</tbody>
+          </table>
+          <p style="margin-top:16px;"><strong>Remaining Range:</strong> ${v.currentRange} km &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Max Range:</strong> ${v.maxRange} km &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Eco Rating:</strong> Grade ${escapeHtml(v.ecoRating)}</p>
+        `;
+
+        document.getElementById('modal-report').classList.remove('hidden');
+      }
+
+      // ==================== PAGE 3: ANALYTICS & INSIGHTS ====================
+      function renderAnalyticsPage() {
+        const total = vehicles.length;
+        const avgRange = total ? Math.round(vehicles.reduce((s, v) => s + v.currentRange, 0) / total) : 0;
+        const iotCount = vehicles.filter(v => v.iot === 'Enabled').length;
+        const iotPct = total ? Math.round((iotCount / total) * 100) : 0;
+        const evCount = vehicles.filter(v => v.type === 'Electric Car').length;
+        const evShare = total ? Math.round((evCount / total) * 100) : 0;
+        const alertsCount = vehicles.filter(v => v.status === 'Alert' || v.status === 'Service Due' || v.energyLevel < 20).length;
+
+        document.getElementById('a-kpi-total').textContent = total;
+        document.getElementById('a-kpi-avg').textContent = `${avgRange} km`;
+        document.getElementById('a-kpi-iot').textContent = `${iotPct}%`;
+        document.getElementById('a-kpi-ev').textContent = `${evShare}%`;
+        document.getElementById('a-kpi-alerts').textContent = alertsCount;
+
+        // 1. Average Range by Vehicle Type Bar Chart (Pure SVG)
+        const barBox = document.getElementById('svg-bar-chart');
+        if (!total) {
+          barBox.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">Add vehicles to view average range by vehicle type.</div>';
+        } else {
+          const types = ['Car', 'Truck', 'Electric Car'];
+          const colors = { 'Car': '#0284c7', 'Truck': '#d97706', 'Electric Car': '#059669' };
+          const entries = types.map(t => {
+            const list = vehicles.filter(v => v.type === t);
+            const avg = list.length ? Math.round(list.reduce((s, v) => s + v.currentRange, 0) / list.length) : 0;
+            return { type: t, avg };
+          });
+          const maxVal = Math.max(100, ...entries.map(e => e.avg));
+          const w = 420, h = 220, pad = 42, barW = 68;
+          const barsSvg = entries.map((e, i) => {
+            const x = pad + i * 124;
+            const barH = (e.avg / maxVal) * (h - 74);
+            const y = h - 34 - barH;
+            return `
+              <rect x="${x}" y="${y}" width="${barW}" height="${Math.max(4, barH)}" rx="7" fill="${colors[e.type]}" opacity="0.92" />
+              <text x="${x + barW / 2}" y="${y - 7}" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">${e.avg} km</text>
+              <text x="${x + barW / 2}" y="${h - 12}" text-anchor="middle" font-size="11" fill="currentColor">${escapeHtml(e.type)}</text>
+            `;
+          }).join('');
+          barBox.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; max-width:440px; height:auto; color:var(--text-primary);">${barsSvg}</svg>`;
+        }
+
+        // 2. Fleet Composition Donut Chart (Pure SVG)
+        const donutBox = document.getElementById('svg-donut-chart');
+        if (!total) {
+          donutBox.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">Add vehicles to view fleet composition.</div>';
+        } else {
+          const types = [
+            { label: 'Car', color: '#0284c7', c: vehicles.filter(v => v.type === 'Car').length },
+            { label: 'Truck', color: '#d97706', c: vehicles.filter(v => v.type === 'Truck').length },
+            { label: 'Electric Car', color: '#059669', c: vehicles.filter(v => v.type === 'Electric Car').length }
+          ].filter(x => x.c > 0);
+
+          const r = 68, circ = 2 * Math.PI * r;
+          let offset = 0;
+          const slices = types.map(item => {
+            const dash = (item.c / total) * circ;
+            const seg = `<circle cx="95" cy="95" r="${r}" fill="none" stroke="${item.color}" stroke-width="24" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 95 95)" />`;
+            offset += dash;
+            return seg;
+          }).join('');
+          const legend = types.map(item => `
+            <div style="display:flex; align-items:center; gap:7px; font-size:13px;">
+              <span style="width:11px; height:11px; border-radius:3px; background:${item.color}; display:inline-block;"></span>
+              <strong>${item.label}:</strong> ${item.c} (${Math.round((item.c / total) * 100)}%)
+            </div>
+          `).join('');
+          donutBox.innerHTML = `
+            <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap; justify-content:center;">
+              <svg viewBox="0 0 190 190" style="width:170px; height:170px;">
+                ${slices}
+                <text x="95" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">${total}</text>
+                <text x="95" y="110" text-anchor="middle" font-size="11" fill="var(--text-muted)">Vehicles</text>
+              </svg>
+              <div style="display:flex; flex-direction:column; gap:8px;">${legend}</div>
+            </div>
+          `;
+        }
+
+        // 3. Top 5 Longest-Range Vehicles Leaderboard
+        const lb = document.getElementById('leaderboard-list');
+        if (!total) {
+          lb.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">No vehicles registered yet.</div>';
+        } else {
+          const top5 = [...vehicles].sort((a, b) => b.currentRange - a.currentRange).slice(0, 5);
+          const bestRange = Math.max(1, top5[0].currentRange);
+          const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+          lb.innerHTML = top5.map((v, idx) => `
+            <div style="padding:10px 0; border-bottom:1px solid var(--border-subtle);">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <strong>${medals[idx]} ${escapeHtml(v.brand)} ${escapeHtml(v.model)}</strong>
+                  <div class="mono" style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(v.reg)} &bull; ${escapeHtml(v.type)}</div>
+                </div>
+                <span class="badge badge-success mono">${v.currentRange} km</span>
+              </div>
+              <div class="bar-track" style="height:6px;">
+                <div class="bar-fill ${v.type === 'Electric Car' ? 'ev' : ''}" style="width:${Math.round((v.currentRange / bestRange) * 100)}%;"></div>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // 4. Telemetry & Maintenance Alerts
+        const al = document.getElementById('alerts-list');
+        const flagged = vehicles.filter(v => v.status === 'Alert' || v.status === 'Service Due' || v.energyLevel < 20);
+        if (!flagged.length) {
+          al.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">All vehicles are healthy with sufficient energy.</div>';
+        } else {
+          al.innerHTML = flagged.map(v => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border-subtle);">
+              <div>
+                <strong>${typeIcon(v.type)} ${escapeHtml(v.brand)} ${escapeHtml(v.model)}</strong>
+                <div class="mono" style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(v.reg)} &bull; ${escapeHtml(v.zone)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                ${v.energyLevel < 20 ? `<span class="badge badge-danger mono">${v.energyLevel}%</span>` : ''}
+                ${v.status !== 'Active' ? `<span class="badge ${statusBadgeClass(v.status)}">${escapeHtml(v.status)}</span>` : ''}
+                <button class="btn btn-secondary btn-sm" data-inspect-reg="${escapeHtml(v.reg)}" type="button">Inspect</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // ==================== PAGE 4: COMPARE VEHICLES ====================
+      function renderCompareSelectors() {
+        const s1 = document.getElementById('cmp-v1');
+        const s2 = document.getElementById('cmp-v2');
+        const out = document.getElementById('compare-output');
+        if (vehicles.length < 2) {
+          s1.innerHTML = '<option value="">Need at least 2 vehicles</option>';
+          s2.innerHTML = '<option value="">Need at least 2 vehicles</option>';
+          out.innerHTML = '<div class="glass-card empty-state"><div class="empty-icon">⚖️</div><h3 style="margin:0 0 6px;">Add at least 2 vehicles to compare</h3><p style="color:var(--text-muted); font-size:13.5px; margin:0;">Once 2 or more vehicles are enrolled, select them above to compare range, energy, eco rating, and telemetry side by side.</p></div>';
+          return;
+        }
+        const opts = vehicles.map(v => `<option value="${escapeHtml(v.reg)}">${escapeHtml(v.reg)} — ${escapeHtml(v.brand)} ${escapeHtml(v.model)} (${v.currentRange} km)</option>`).join('');
+        s1.innerHTML = opts;
+        s2.innerHTML = opts;
+        s2.selectedIndex = 1;
+        out.innerHTML = '';
+      }
+
+      function runCompare() {
+        const r1 = document.getElementById('cmp-v1').value;
+        const r2 = document.getElementById('cmp-v2').value;
+        if (!r1 || !r2) return showToast('Add at least 2 vehicles first.', 'info');
+        if (r1 === r2) return showToast('Select two different vehicles to compare.', 'error');
+
+        const a = vehicles.find(v => v.reg === r1);
+        const b = vehicles.find(v => v.reg === r2);
+        const winner = a.currentRange >= b.currentRange ? a : b;
+        const diff = Math.abs(a.currentRange - b.currentRange);
+        const maxRef = Math.max(1, a.maxRange, b.maxRange);
+
+        const cardHtml = (v, isWin) => `
+          <div class="glass-card card-pad" style="${isWin ? 'border:2px solid var(--success);' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div>
+                <div class="mono" style="font-size:12px; color:var(--brand-primary); font-weight:700;">${escapeHtml(v.reg)}</div>
+                <h3 style="margin:2px 0 0;">${typeIcon(v.type)} ${escapeHtml(v.brand)} ${escapeHtml(v.model)}</h3>
+              </div>
+              ${isWin ? '<span class="badge badge-success">🏆 Range Winner</span>' : '<span class="badge badge-neutral">Compared</span>'}
+            </div>
+            <div class="grid-2" style="gap:10px; font-size:13px; margin-bottom:14px;">
+              <div><span style="color:var(--text-muted);">Type:</span> <strong>${escapeHtml(v.type)}</strong></div>
+              <div><span style="color:var(--text-muted);">Driver:</span> <strong>${escapeHtml(v.owner)}</strong></div>
+              <div><span style="color:var(--text-muted);">Remaining Range:</span> <strong class="mono">${v.currentRange} km</strong></div>
+              <div><span style="color:var(--text-muted);">Max Range:</span> <strong class="mono">${v.maxRange} km</strong></div>
+              <div><span style="color:var(--text-muted);">Energy Level:</span> <strong class="mono">${v.energyLevel}%</strong></div>
+              <div><span style="color:var(--text-muted);">Eco Rating:</span> <strong>Grade ${escapeHtml(v.ecoRating)}</strong></div>
+              <div><span style="color:var(--text-muted);">IoT Status:</span> <strong>${escapeHtml(v.iot)}</strong></div>
+              <div><span style="color:var(--text-muted);">Status:</span> <span class="badge ${statusBadgeClass(v.status)}">${escapeHtml(v.status)}</span></div>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:4px;">Remaining Range Comparison</div>
+            <div class="bar-track"><div class="bar-fill ${v.type === 'Electric Car' ? 'ev' : ''}" style="width:${Math.round((v.currentRange / maxRef) * 100)}%;"></div></div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:10px;">📍 GPS Location: <strong>${escapeHtml(v.zone)}</strong></div>
+          </div>
+        `;
+
+        document.getElementById('compare-output').innerHTML = `
+          <div class="winner-banner">
+            <div>
+              <strong>🏆 Range Winner: ${escapeHtml(winner.brand)} ${escapeHtml(winner.model)} (${escapeHtml(winner.reg)})</strong>
+              <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">
+                ${a.currentRange === b.currentRange ? 'Both vehicles have identical remaining range!' : `Leads by +${diff} km remaining range`}
+              </div>
+            </div>
+            <span class="badge badge-success mono">${winner.currentRange} km</span>
+          </div>
+          <div class="compare-grid">
+            ${cardHtml(a, winner.reg === a.reg)}
+            ${cardHtml(b, winner.reg === b.reg)}
+          </div>
+        `;
+      }
+
+      // ==================== EXPORT / BACKUP / RESTORE / CONFIRM ====================
+      function exportCSV() {
+        if (!vehicles.length) return showToast('No vehicles to export.', 'error');
+        const header = ['RegNo', 'Type', 'Brand', 'Model', 'Year', 'Driver', 'Location', 'IoT', 'Status', 'Energy%', 'RemainingRange_km', 'MaxRange_km', 'EcoRating'];
+        const rows = vehicles.map(v => [
+          v.reg, v.type, `"${v.brand.replace(/"/g, '""')}"`, `"${v.model.replace(/"/g, '""')}"`,
+          v.year, `"${v.owner.replace(/"/g, '""')}"`, `"${v.zone.replace(/"/g, '""')}"`,
+          v.iot, v.status, v.energyLevel, v.currentRange, v.maxRange, v.ecoRating
+        ].join(','));
+        downloadFile([header.join(','), ...rows].join('\n'), 'SmartFleet_Vehicles.csv', 'text/csv');
+        showToast('Exported Fleet CSV successfully.');
+      }
+
+      function downloadFile(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function openConfirm(title, desc, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-desc').textContent = desc;
+        confirmHandler = onOk;
+        document.getElementById('modal-confirm').classList.remove('hidden');
+      }
+
+      // ==================== INITIALIZATION & EVENT LISTENERS ====================
+      document.addEventListener('DOMContentLoaded', () => {
+        applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+        applyPalette(localStorage.getItem(PALETTE_KEY) || 'ocean');
+        loadFleet();
+        setVehicleType('Car');
+        syncCounts();
+
+        // Restore active session
+        try {
+          const savedLocal = localStorage.getItem(AUTH_SESSION_KEY);
+          const savedSession = sessionStorage.getItem(AUTH_SESSION_KEY);
+          if (savedLocal) unlockPortal(JSON.parse(savedLocal), true);
+          else if (savedSession) unlockPortal(JSON.parse(savedSession), false);
+        } catch (e) {}
+
+        // Theme & Palette Switchers
+        const toggleTheme = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        document.getElementById('btn-auth-theme').addEventListener('click', toggleTheme);
+        document.getElementById('btn-portal-theme').addEventListener('click', toggleTheme);
+        document.getElementById('auth-palette-select').addEventListener('change', e => applyPalette(e.target.value));
+        document.getElementById('portal-palette-select').addEventListener('change', e => applyPalette(e.target.value));
+
+        // Auth Tabs, Eye Toggle & Demo Chips
+        document.getElementById('tab-signin').addEventListener('click', () => {
+          document.getElementById('tab-signin').classList.add('active');
+          document.getElementById('tab-register').classList.remove('active');
+          document.getElementById('form-signin').classList.remove('hidden');
+          document.getElementById('form-register').classList.add('hidden');
+          document.getElementById('auth-alert').classList.add('hidden');
+        });
+        document.getElementById('tab-register').addEventListener('click', () => {
+          document.getElementById('tab-register').classList.add('active');
+          document.getElementById('tab-signin').classList.remove('active');
+          document.getElementById('form-register').classList.remove('hidden');
+          document.getElementById('form-signin').classList.add('hidden');
+          document.getElementById('auth-alert').classList.add('hidden');
+        });
+        document.getElementById('btn-toggle-login-pw').addEventListener('click', () => {
+          const pw = document.getElementById('login-password');
+          pw.type = pw.type === 'password' ? 'text' : 'password';
+        });
+        document.querySelectorAll('.demo-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            document.getElementById('login-username').value = chip.dataset.demoU;
+            document.getElementById('login-password').value = chip.dataset.demoP;
+            document.getElementById('auth-alert').classList.add('hidden');
+          });
+        });
+
+        // Sign In Submit
+        document.getElementById('form-signin').addEventListener('submit', e => {
+          e.preventDefault();
+          const u = document.getElementById('login-username').value.trim();
+          const p = document.getElementById('login-password').value;
+          const remember = document.getElementById('login-remember').checked;
+          const found = getUsers().find(acc => acc.username.toLowerCase() === u.toLowerCase() && acc.password === p);
+          if (!found) return showAuthAlert('Invalid username or password. Try admin / admin123 or fleet / fleet2026.');
+          document.getElementById('auth-alert').classList.add('hidden');
+          unlockPortal(found, remember);
+          showToast(`Welcome, ${found.fullname}!`);
+        });
+
+        // Register Submit
+        document.getElementById('form-register').addEventListener('submit', e => {
+          e.preventDefault();
+          const fullname = document.getElementById('reg-fullname').value.trim();
+          const username = document.getElementById('reg-username').value.trim();
+          const role = document.getElementById('reg-role').value;
+          const password = document.getElementById('reg-password').value;
+          const confirm = document.getElementById('reg-confirm').value;
+          if (!fullname || !username) return showAuthAlert('Full name and username are required.');
+          if (password.length < 6) return showAuthAlert('Password must be at least 6 characters.');
+          if (password !== confirm) return showAuthAlert('Passwords do not match.');
+          if (getUsers().some(a => a.username.toLowerCase() === username.toLowerCase())) {
+            return showAuthAlert('Username already exists. Choose another.');
+          }
+          const newUser = { fullname, username, password, role };
+          saveCustomUser(newUser);
+          document.getElementById('form-register').reset();
+          unlockPortal(newUser, true);
+          showToast(`Account created! Welcome, ${fullname}.`);
+        });
+
+        // Logout & Navigation
+        document.getElementById('btn-logout').addEventListener('click', logoutPortal);
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.addEventListener('click', () => navigateTo(btn.dataset.page));
+        });
+        document.getElementById('btn-p1-goto-details').addEventListener('click', () => navigateTo('details'));
+        document.getElementById('btn-banner-details').addEventListener('click', () => navigateTo('details'));
+        document.getElementById('btn-p2-add-new').addEventListener('click', () => { resetVehicleForm(true); navigateTo('add'); });
+        document.getElementById('btn-empty-add').addEventListener('click', () => { resetVehicleForm(true); navigateTo('add'); });
+
+        // Vehicle Type Pills & Live Preview Listeners
+        document.querySelectorAll('.type-pill-btn').forEach(btn => {
+          btn.addEventListener('click', () => setVehicleType(btn.dataset.vtype));
+        });
+        document.getElementById('vehicle-form').addEventListener('input', updateLivePreview);
+        document.getElementById('vehicle-form').addEventListener('change', updateLivePreview);
+        document.getElementById('btn-reset-form').addEventListener('click', () => resetVehicleForm(true));
+
+        // Save / Update Vehicle Submit
+        document.getElementById('vehicle-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const errBox = document.getElementById('f-error-box');
+          const showErr = msg => { errBox.textContent = msg; errBox.classList.remove('hidden'); };
+
+          const reg = document.getElementById('f-reg').value.trim().toUpperCase();
+          const brand = document.getElementById('f-brand').value.trim();
+          const model = document.getElementById('f-model').value.trim();
+          const owner = document.getElementById('f-owner').value.trim();
+          const year = Number(document.getElementById('f-year').value);
+          const zone = document.getElementById('f-zone').value.trim();
+          const iot = document.getElementById('f-iot').value;
+          const status = document.getElementById('f-status').value;
+
+          if (!reg || reg.length < 4) return showErr('Enter a valid Registration Number (e.g., KA-01-SF-2026).');
+          if (!brand) return showErr('Enter the Manufacturer / Brand.');
+          if (!model) return showErr('Enter the Vehicle Model / Name.');
+          if (!owner) return showErr('Enter the Owner / Driver Name.');
+          if (!year || year < 1990 || year > 2030) return showErr('Enter a valid Model Year (1990–2030).');
+          if (!zone) return showErr('Enter the GPS Location / City.');
+
+          const specs = readCurrentSpecs();
+          const tel = computeTelemetry(activeType, specs);
+          if (tel.maxRange <= 0) return showErr('Enter valid positive capacity and mileage / efficiency values.');
+
+          errBox.classList.add('hidden');
+
+          const record = {
+            reg, type: activeType, brand, model, owner, year, zone, iot, status, specs,
+            maxRange: tel.maxRange, currentRange: tel.currentRange,
+            energyLevel: tel.energyLevel, ecoRating: tel.ecoRating,
+            createdAt: Date.now()
+          };
+
+          if (editingReg) {
+            const idx = vehicles.findIndex(v => v.reg === editingReg);
+            if (idx !== -1) {
+              vehicles[idx] = { ...record, createdAt: vehicles[idx].createdAt };
+              saveFleet();
+              document.getElementById('p1-success-text').textContent = `Updated ${brand} ${model} (${editingReg}) • Remaining Range: ${tel.currentRange} km`;
+              document.getElementById('p1-success-banner').classList.remove('hidden');
+              resetVehicleForm(false);
+              syncCounts();
+              showToast(`Updated ${editingReg}.`);
+            }
+          } else {
+            if (vehicles.some(v => v.reg === reg)) return showErr(`Registration "${reg}" already exists. Use a unique Registration Number.`);
+            vehicles.push(record);
+            saveFleet();
+            document.getElementById('p1-success-text').textContent = `Saved ${brand} ${model} (${reg}) • Remaining Range: ${tel.currentRange} km`;
+            document.getElementById('p1-success-banner').classList.remove('hidden');
+            resetVehicleForm(false);
+            syncCounts();
+            showToast(`Enrolled ${brand} ${model} (${reg}).`);
+          }
+        });
+
+        // Page 2 Filters, View Toggle & Record Actions
+        ['filter-search', 'filter-type', 'filter-status', 'filter-sort'].forEach(id => {
+          document.getElementById(id).addEventListener('input', renderDetailsPage);
+          document.getElementById(id).addEventListener('change', renderDetailsPage);
+        });
+        document.getElementById('view-table-btn').addEventListener('click', () => {
+          viewMode = 'table';
+          document.getElementById('view-table-btn').classList.add('active');
+          document.getElementById('view-grid-btn').classList.remove('active');
+          renderDetailsPage();
+        });
+        document.getElementById('view-grid-btn').addEventListener('click', () => {
+          viewMode = 'grid';
+          document.getElementById('view-grid-btn').classList.add('active');
+          document.getElementById('view-table-btn').classList.remove('active');
+          renderDetailsPage();
+        });
+
+        const handleAction = e => {
+          const btn = e.target.closest('button[data-act]');
+          if (!btn) return;
+          const act = btn.dataset.act, reg = btn.dataset.reg;
+          if (act === 'report') openReportModal(reg);
+          else if (act === 'edit') startEditVehicle(reg);
+          else if (act === 'delete') {
+            openConfirm('Delete Vehicle Record?', `Remove vehicle ${reg} permanently from the fleet?`, () => {
+              vehicles = vehicles.filter(v => v.reg !== reg);
+              saveFleet();
+              syncCounts();
+              renderDetailsPage();
+              showToast(`Deleted ${reg}.`, 'info');
+            });
+          }
+        };
+        document.getElementById('details-tbody').addEventListener('click', handleAction);
+        document.getElementById('details-card-grid').addEventListener('click', handleAction);
+
+        document.getElementById('alerts-list').addEventListener('click', e => {
+          const btn = e.target.closest('button[data-inspect-reg]');
+          if (btn) openReportModal(btn.dataset.inspectReg);
+        });
+
+        document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+        document.getElementById('btn-backup-json').addEventListener('click', () => {
+          downloadFile(JSON.stringify(vehicles, null, 2), 'SmartFleet_Backup.json', 'application/json');
+          showToast('Fleet JSON backup downloaded.');
+        });
+        document.getElementById('input-restore-json').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (!Array.isArray(parsed)) throw new Error('Invalid');
+              vehicles = parsed;
+              saveFleet();
+              syncCounts();
+              renderDetailsPage();
+              showToast(`Restored ${vehicles.length} vehicle records.`);
+            } catch (err) {
+              showToast('Invalid JSON backup file.', 'error');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+        document.getElementById('btn-clear-all').addEventListener('click', () => {
+          if (!vehicles.length) return showToast('Fleet is already empty.', 'info');
+          openConfirm('Clear All Vehicles?', 'This will delete all stored vehicles and reset counters to 0.', () => {
+            vehicles = [];
+            saveFleet();
+            syncCounts();
+            renderDetailsPage();
+            showToast('All vehicle records cleared.', 'info');
+          });
+        });
+
+        // Page 4 Compare & Modals
+        document.getElementById('btn-run-compare').addEventListener('click', runCompare);
+        document.getElementById('btn-close-report').addEventListener('click', () => {
+          document.getElementById('modal-report').classList.add('hidden');
+        });
+        document.getElementById('btn-print-report').addEventListener('click', () => window.print());
+        document.getElementById('btn-ping-gps').addEventListener('click', () => {
+          const diag = document.getElementById('live-diag-output');
+          if (!diag) return;
+          const v = vehicles.find(item => item.reg === activeReportReg);
+          const lat = (12.84 + Math.random() * 0.18).toFixed(5);
+          const lng = (77.52 + Math.random() * 0.18).toFixed(5);
+          const psi = (32 + Math.floor(Math.random() * 4));
+          const ts = new Date().toLocaleTimeString();
+          const health = v && v.type === 'Electric Car' ? 'Battery Thermal Bus: Optimal (98% SOH)' : 'Engine & ECU Bus: Normal (0 DTC Faults)';
+          diag.innerHTML = `
+            <strong>✅ Live Telemetry Diagnostics OK (${ts})</strong><br/>
+            GPS Coordinates: <code class="mono">${lat}° N, ${lng}° E</code> &bull; Signal: 4G LTE Strong (-68 dBm)<br/>
+            Tire Pressure: <code class="mono">${psi} PSI (All Balanced)</code> &bull; ${health}
+          `;
+          diag.classList.remove('hidden');
+          showToast(`GPS Ping & Diagnostics completed for ${activeReportReg}.`);
+        });
+
+        document.getElementById('btn-confirm-cancel').addEventListener('click', () => {
+          document.getElementById('modal-confirm').classList.add('hidden');
+          confirmHandler = null;
+        });
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+          document.getElementById('modal-confirm').classList.add('hidden');
+          if (typeof confirmHandler === 'function') confirmHandler();
+          confirmHandler = null;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
